@@ -1,0 +1,61 @@
+{
+  "name": "proofchain",
+  "displayName": "ProofChain – Tamper-Proof Skill Verification",
+  "description": "Cryptographically verifiable proof of your coding work",
+  "version": "1.0.0",
+  "publisher": "proofchain",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "proofchain.startSession",
+        "title": "ProofChain: Start Session"
+      },
+      {
+        "command": "proofchain.endSession",
+        "title": "ProofChain: End Session"
+      },
+      {
+        "command": "proofchain.toggleSession",
+        "title": "ProofChain: Toggle Session"
+      },
+      {
+        "command": "proofchain.syncToServer",
+        "title": "ProofChain: Sync Sessions to Server"
+      }
+    ],
+    "configuration": {
+      "title": "ProofChain",
+      "properties": {
+        "proofchain.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:4000",
+          "description": "ProofChain backend server URL"
+        },
+        "proofchain.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "Your ProofChain API token (from dashboard)"
+        },
+        "proofchain.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start a session when VS Code opens"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
